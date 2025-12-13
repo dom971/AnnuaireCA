@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AnnuaireCA.ViewModels" 
+             xmlns:models="clr-namespace:AnnuaireCA.Models"        
+             x:Class="AnnuaireCA.AnnuaireAgences"
+             Title="Annuaire Agences">
+
+    <ContentPage.BindingContext>
+        <vm:AgenceViewModel/>
+    </ContentPage.BindingContext>
+    
+    
+    <ScrollView>
+    
+    <VerticalStackLayout Spacing="20">
+        
+           <!--<Button Text="Pointe Noire"            
+            Command="{Binding Agence00280Command}"
+            HorizontalOptions="Center"
+            VerticalOptions="CenterAndExpand"/>-->
+            
+
+            <!--<Button Text="Saint François"
+            Command="{Binding Agence00240Command}"
+            HorizontalOptions="Center"
+            VerticalOptions="CenterAndExpand"/>-->
+
+            <!--<Button Text="Dire Bonjour"
+            Command="{Binding SayHelloCommand}"
+            CommandParameter="{Binding Text, Source={x:Reference NameEntry}}" />-->
+            
+             <!--<Button Text="Dire Bonjour"
+             Command="{Binding SayHelloCommand}"
+             CommandParameter="Bonjpour" />-->
+        
+
+            <!-- Liste -->
+        <CollectionView ItemsSource="{Binding Annuaire}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Padding="5" ColumnDefinitions="80,*">
+                        <VerticalStackLayout Grid.Column="1" Padding="5">
+                            <!--<Label Text="{Binding Eds}" FontAttributes="Bold" FontSize="16"/>
+                            <Label Text="{Binding NomEds}" FontSize="12"/>-->
+                            
+                            
+                            <!--<Button Text="{Binding NomEds}"
+                            HorizontalOptions="End"
+                            Command="{Binding Agence00000Command}"
+                            CommandParameter="{Binding Eds}" />-->
+
+                            <!--<Button Text="Dire Bonjour"
+                            Command="{Binding SayHelloCommand}"
+                            CommandParameter="Bonpour" />-->
+
+                            <!--<Button Text="Dire Bonjour"
+                            HorizontalOptions="End"
+                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:AgenceViewModel}}, Path=SayHelloCommand}"
+                            CommandParameter="{Binding Eds}" />-->
+
+                            <!--<Button Text="Dire Bonjour"
+                            HorizontalOptions="End"
+                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:AgenceViewModel}}, Path=SayHelloCommand}"
+                            CommandParameter="{Binding EdsNomEds}" />-->
+
+
+                            <!--<Button Text="Dire Bonjour"
+                            HorizontalOptions="Start"                           
+                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:AgenceViewModel}}, Path=Agence00000Command}">
+                            <Button.CommandParameter>
+                                 <models:AgenceParams Eds="{Binding Eds}"
+                                 NomEds="{Binding NomEds}" />
+                            </Button.CommandParameter>
+                            </Button>-->
+
+
+                            <!--<Button Text="{Binding NomEds}"
+                            HorizontalOptions="Start"
+                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:AgenceViewModel}}, Path=Agence00000Command}"
+                            CommandParameter="{Binding EdsNomEds}" />-->
+
+                            <Button Text="{Binding NomEdsEds}"
+                            HorizontalOptions="Start"
+                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:AgenceViewModel}}, Path=Agence00000Command}"
+                            CommandParameter="{Binding}" />
+
+
+                            </VerticalStackLayout>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+
+    </VerticalStackLayout>
+        
+        </ScrollView>
+
+  
+</ContentPage>
+
+<!--xmlns:models="clr-namespace:AnnuaireCA.Models"-->

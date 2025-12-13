@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"   
+             xmlns:vm="clr-namespace:AnnuaireCA.ViewModels"
+             x:Class="AnnuaireCA.DetailAgence"
+             Title="DetailAgence">
+
+    <ContentPage.BindingContext>
+        <vm:DetailViewModel/>
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+
+        <VerticalStackLayout Padding="20" Spacing="10">
+
+        <!--<Label x:Name="EdsLabel"
+        Text="Aucun détail reçu"/>
+
+        <Label x:Name="NomEdsLabel"
+        Text="Aucun détail reçu"/>-->
+
+            <!--<Label x:Name="EdsLabel"
+                Text="Aucun détail reçu"/>
+
+            <Label x:Name="NomEdsLabel"
+                Text="Aucun détail reçu"/>-->
+
+
+            <!-- Liste -->
+            <CollectionView ItemsSource="{Binding Annuaire}">
+
+              
+
+                   
+                    
+
+                    <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Padding="5" ColumnDefinitions="80,*">
+                            <VerticalStackLayout Grid.Column="1" Padding="5">
+                                <!--<Label Text="{Binding Eds}" FontAttributes="Bold" FontSize="16"/>
+                                <Label Text="{Binding NomEds}" FontSize="12"/>-->
+                                <Label Text="{Binding Nom}" FontAttributes="Bold" FontSize="16"/>
+                                <Label Text="{Binding Prenom}" FontSize="12"/>
+                                <Label Text="{Binding TelFixe}" FontSize="12"/>
+                                <Label Text="{Binding TelPortable}" FontSize="12"/>
+                                <Label Text="{Binding Manager}" FontSize="12"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+            
+            
+        </VerticalStackLayout>
+    </ScrollView>
+
+    
+
+
+</ContentPage>

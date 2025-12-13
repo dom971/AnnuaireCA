@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AnnuaireCA.ViewModels"
+             x:Class="AnnuaireCA.AnnuairePage"
+             Title="Annuaire">
+
+    <ContentPage.BindingContext>
+        <vm:AnnuaireViewModel/>
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="10" Spacing="5">
+
+            <!-- Recherche -->
+            <SearchBar Text="{Binding SearchText}"
+                Placeholder="Rechercher un employé..."
+                HorizontalOptions="FillAndExpand"/>
+            <Button Text="Rechercher"
+             Command="{Binding SearchCommand}"
+             HorizontalOptions="Center" WidthRequest="150"/>
+
+            <!-- Liste -->
+            <CollectionView ItemsSource="{Binding Annuaire}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Padding="5" ColumnDefinitions="80,*">
+                            <VerticalStackLayout Grid.Column="1" Padding="5">
+                                <Label Text="{Binding Eds}" FontAttributes="Bold" FontSize="16"/>
+                                <Label Text="{Binding NomEds}" FontSize="12"/>
+                                <Label Text="{Binding Nom}" FontSize="12"/>
+                                <Label Text="{Binding Prenom}" FontSize="12"/>
+                                <Label Text="{Binding TelFixe}" FontSize="12"/>
+                                <Label Text="{Binding TelPortable}" FontSize="12"/>
+                                <Label Text="{Binding Manager}" FontSize="12"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+
+
+
+</ContentPage>
