@@ -83,7 +83,7 @@ namespace AnnuaireCA.Services
 
         public Task<List<Annuaire>> GetEdsAgence()
         {
-            string sql = "SELECT distinct(eds),NomEds FROM Base WHERE Eds in ('00180','00200','00210','00220','00240','00280','00300','00320','00340','00400','00450','00460','00480','00500','00520','00540','00560','00580','00600','00620','00651') group by Eds order by NomEds";
+            string sql = "SELECT distinct(eds),NomEds FROM Base WHERE Eds in ('00180','00200','00210','00220','00240','00250','00270','00280','00300','00320','00340','00350','00400','00450','00460','00480','00500','00520','00540','00560','00580','00600','00620','00651') group by Eds order by NomEds";
             return _database.QueryAsync<Annuaire>(sql);
 
 

@@ -2,8 +2,10 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:AnnuaireCA.ViewModels"
-             x:Class="AnnuaireCA.AnnuairePage"
-             Title="Annuaire">
+             x:Class="AnnuaireCA.AnnuairePage"             
+             Title="Annuaire CR">
+
+    <!--BackgroundColor="Black-->
 
     <ContentPage.BindingContext>
         <vm:AnnuaireViewModel/>

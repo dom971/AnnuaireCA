@@ -47,5 +47,15 @@ namespace AnnuaireCA.Models
 
         [Ignore]
         public string NomEdsEds => $"{NomEds} ({Eds})";
+
+        [Ignore]
+        //public string CallTelFixe => $"📞 {TelFixe}";
+        public string CallTelFixe => $"☏ {TelFixe}";
+
+        [Ignore]
+        //public string CallTelPortable => $"📲 {TelPortable}";
+        public string CallTelPortable => $"☏ {TelPortable}";
+
     }
+
 }

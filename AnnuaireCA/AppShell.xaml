@@ -4,7 +4,8 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:AnnuaireCA"
-    Title="AnnuaireCA">
+    FlyoutIcon="annuaire.png">
+    
 
     <!--<ShellContent
         Title="Home"
@@ -12,14 +13,31 @@
         Route="MainPage" />-->
 
 
-    <TabBar>
-        <Tab Title="CR">
+    <!--<TabBar>
+        <Tab Title="CR1" Icon="banque.png">
             <ShellContent ContentTemplate="{DataTemplate local:AnnuairePage}" />
         </Tab>
-        <Tab Title="Agences">
+        <Tab Title="Agences" Icon="agence.png.">
             <ShellContent ContentTemplate="{DataTemplate local:AnnuaireAgences}"/>
         </Tab>
-    </TabBar>
+    </TabBar>-->
+
+
+    <Shell.FlyoutHeader>
+        <Grid HeightRequest="100" BackgroundColor="White">
+            <Image Source="banque1.png"/>
+        </Grid>
+    </Shell.FlyoutHeader>
+
+    <!--<FlyoutItem Title="Annuaire" Icon="banque.png">-->
+        <FlyoutItem Title="Annuaire">
+        <ShellContent Title="CR"
+              ContentTemplate="{DataTemplate local:AnnuairePage}" />
+        <ShellContent Title="Agences"
+          ContentTemplate="{DataTemplate local:AnnuaireAgences}" /> 
+    </FlyoutItem>
+
+
 
 
 </Shell>

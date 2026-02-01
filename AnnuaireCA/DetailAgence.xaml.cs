@@ -1,9 +1,11 @@
 //using Microsoft.Maui.Controls;
 //using static Android.Webkit.ConsoleMessage;
 
-//using AnnuaireCA.Models;
+using AnnuaireCA.ViewModels;
 //using AnnuaireCA.Services;
 //using Microsoft.Maui.Controls;
+
+//using Microsoft.Maui.ApplicationModel.Communication;
 
 
 namespace AnnuaireCA;
@@ -14,7 +16,7 @@ namespace AnnuaireCA;
 public partial class DetailAgence : ContentPage
 {
 
-    
+ 
 
 
     private string _edsText;  
@@ -42,6 +44,9 @@ public partial class DetailAgence : ContentPage
 
     }
 
+    //private DetailViewModel vm = new DetailViewModel();
+    //private DetailViewModel vm;
+
     public DetailAgence()
 	{
 		InitializeComponent();
@@ -49,7 +54,33 @@ public partial class DetailAgence : ContentPage
         this.Title = $"{Variables.NomEds} ({Variables.Eds})";
 
         //this.Title = $"Agence :  ttttt";
+
+        //vm = (DetailViewModel)BindingContext; // Récupération du BindingContext
     }
+
+    
+
+//private void OnCallClicked(object sender, EventArgs e)
+//{
+
+
+    
+//    var tel = vm.SelectedContact?.TelPortable;
+
+    
+
+//    if (string.IsNullOrWhiteSpace(tel) || tel == "0")
+//        return;
+
+//    try
+//    {
+//        PhoneDialer.Open(tel);
+//    }
+//    catch (Exception)
+//    {
+//        // Optionnel : afficher un message
+//    }
+//}
 
 
 

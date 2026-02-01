@@ -2,6 +2,7 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"   
              xmlns:vm="clr-namespace:AnnuaireCA.ViewModels"
+             xmlns:conv="clr-namespace:AnnuaireCA.Converter"
              x:Class="AnnuaireCA.DetailAgence"
              Title="DetailAgence">
 
@@ -9,11 +10,25 @@
         <vm:DetailViewModel/>
     </ContentPage.BindingContext>
 
-    <ScrollView>
+    <!--<ContentPage.Resources>
+        <ResourceDictionary>
+            <conv:EmptyToNullConverter x:Key="TelToVisibleConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>-->
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <conv:TelToVisibleConverter x:Key="TelToVisibleConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+
+
+    <!--<ScrollView>
 
         <VerticalStackLayout Padding="20" Spacing="10">
 
-        <!--<Label x:Name="EdsLabel"
+        --><!--<Label x:Name="EdsLabel"
         Text="Aucun détail reçu"/>
 
         <Label x:Name="NomEdsLabel"
@@ -26,7 +41,7 @@
                 Text="Aucun détail reçu"/>-->
 
 
-            <!-- Liste -->
+            <!-- Liste --><!--
             <CollectionView ItemsSource="{Binding Annuaire}">
 
               
@@ -38,8 +53,8 @@
                     <DataTemplate>
                         <Grid Padding="5" ColumnDefinitions="80,*">
                             <VerticalStackLayout Grid.Column="1" Padding="5">
-                                <!--<Label Text="{Binding Eds}" FontAttributes="Bold" FontSize="16"/>
-                                <Label Text="{Binding NomEds}" FontSize="12"/>-->
+                                --><!--<Label Text="{Binding Eds}" FontAttributes="Bold" FontSize="16"/>
+                                <Label Text="{Binding NomEds}" FontSize="12"/>--><!--
                                 <Label Text="{Binding Nom}" FontAttributes="Bold" FontSize="16"/>
                                 <Label Text="{Binding Prenom}" FontSize="12"/>
                                 <Label Text="{Binding TelFixe}" FontSize="12"/>
@@ -53,9 +68,108 @@
             
             
         </VerticalStackLayout>
-    </ScrollView>
+    </ScrollView>-->
 
-    
+        <!-- GRID PRINCIPAL -->
+        <Grid Padding="20"
+          RowDefinitions="Auto,*">
+
+            <!-- Exemple d’en-tête -->
+            <Label Grid.Row="0"
+               Text="Liste des contacts"
+               FontSize="20"
+               FontAttributes="Bold" />
+
+            <!-- SCROLLVIEW -->
+            <ScrollView Grid.Row="1">
+
+                <CollectionView ItemsSource="{Binding Annuaire}"
+                            SelectionMode="None">
+
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Padding="10"
+                              ColumnDefinitions="80,*">
+
+                                <!-- Colonne gauche (optionnelle) -->
+                                <!--
+                            <Image Source="user.png"
+                                   WidthRequest="60"
+                                   HeightRequest="60"/>
+                            -->
+
+                                <!-- Infos -->
+                                <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                    <Label Text="{Binding Nom}"
+                                       FontAttributes="Bold"
+                                       FontSize="16"/>
+
+                                    <Label Text="{Binding Prenom}"
+                                       FontSize="14"/>
+                                    
+                                <!--<HorizontalStackLayout Spacing="5">
+                                    <Label Text="Fixe :" FontSize="12" FontAttributes="Bold"/>
+                                    <Label Text="{Binding TelFixe, Converter={StaticResource EmptyToNullConverter}}"                                    
+                                    FontSize="12"/>
+                                </HorizontalStackLayout>-->
+
+                                <!--<Label Text="{Binding TelPortable}"
+                                       FontSize="12"/>-->
+
+                                <!--<HorizontalStackLayout Spacing="5">
+                                    <Label Text="Portable :" FontSize="12" FontAttributes="Bold"/>
+                                    <Label Text="{Binding TelPortable, Converter={StaticResource EmptyToNullConverter}}"
+                                    FontSize="12"/>
+                                </HorizontalStackLayout>-->
+
+                                <!--<Label Text="{Binding TelPortable}"
+                                FontSize="12"
+                                IsVisible="{Binding TelPortable, Converter={StaticResource TelToVisibleConverter}}"/>-->
+
+                                <!--<Button Text="📞 Appeler"
+                                FontSize="12"
+                                Clicked="OnCallClicked"
+                                IsVisible="{Binding TelPortable, Converter={StaticResource TelToVisibleConverter}}" />-->
+
+
+                                <Button Text="{Binding CallTelFixe}" 
+                                HorizontalOptions="Start"                                
+                                FontSize="12"
+                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:DetailViewModel}}, Path=CallTelephoneCommand}"
+                                CommandParameter="{Binding TelFixe}"
+                                IsVisible="{Binding TelFixe, Converter={StaticResource TelToVisibleConverter}}" />
+
+                                <Button Text="{Binding CallTelPortable}" 
+                                HorizontalOptions="Start"                                
+                                FontSize="12"
+                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:DetailViewModel}}, Path=CallTelephoneCommand}"
+                                CommandParameter="{Binding TelPortable}"
+                                IsVisible="{Binding TelPortable, Converter={StaticResource TelToVisibleConverter}}" /> 
+                                    
+                                
+
+                                <!--<Label Text="{Binding Manager}"
+                                       FontSize="12"
+                                       FontAttributes="Italic"/>-->
+
+                                <HorizontalStackLayout Spacing="5">
+                                    <Label Text="Responsable :" FontSize="12" FontAttributes="Bold"/>
+                                    <Label Text="{Binding Manager}" FontSize="12"/>
+                                </HorizontalStackLayout>
+
+                            </VerticalStackLayout>
+
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+
+                </CollectionView>
+
+            </ScrollView>
+
+        </Grid>
+
+
 
 
 </ContentPage>

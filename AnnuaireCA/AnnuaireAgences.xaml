@@ -79,6 +79,7 @@
                             HorizontalOptions="Start"
                             Command="{Binding Source={RelativeSource AncestorType={x:Type vm:AgenceViewModel}}, Path=Agence00000Command}"
                             CommandParameter="{Binding EdsNomEds}" />-->
+                            
 
                             <Button Text="{Binding NomEdsEds}"
                             HorizontalOptions="Start"
